@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Portfolio of Thoram Gnana Sre - CSE (AI & ML) Student & Aspiring Entrepreneur.">
+    <title>Thoram Gnana Sre | Professional Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-main: #f8f9fa;
+            --text-muted: #a0a0a0;
+            --accent: #00adb5;
+            --accent-hover: #0bdaf1;
+            --border-color: #333333;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --accent: #007bb5;
+            --accent-hover: #00adb5;
+            --border-color: #dee2e6;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Navbar Elements */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .theme-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* Hero Layout */
+        .hero {
+            padding: 100px 8% 80px;
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .highlight { color: var(--accent); }
+        .hero p { font-size: 1.25rem; 
+        color: var(--text-muted); 
+        max-width: 700px; 
+        margin: 0 auto 25px;
+         }
+        .hero-badges { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .hero-badges span { background: var(--bg-primary); padding: 6px 15px; border-radius: 30px; font-size: 0.9rem; border: 1px solid var(--border-color); }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: var(--accent-hover); color: #121212; }
+        .block-btn { width: 100%; display: flex; justify-content: center; gap: 10px; align-items: center; }
+
+        /* Structure */
+        section { padding: 80px 8%; }
+        section h2 { text-align: center; font-size: 2rem; margin-bottom: 45px; }
+
+        /* Tabs Interface */
+        .resume-container 
+        { 
+        background: var(--bg-secondary);
+         border-radius: 12px;
+          padding: 40px; 
+          box-shadow: var(--card-shadow);
+           border: 1px solid var(--border-color); 
+           }
+        .tabs 
+        {
+         display: flex; 
+         gap: 10px;
+          margin-bottom: 30px; 
+          border-bottom: 2px solid var(--border-color);
+           padding-bottom: 10px; 
+           }
+        .tab-btn
+         {
+         background: none;
+          border: none;
+           padding: 10px 20px;
+            font-size: 1rem;
+             color: var(--text-muted);
+              cursor: pointer; 
+              font-weight: 600;
+               }
+        .tab-btn.active {
+         color: var(--accent);
+          border-bottom: 3px solid var(--accent); 
+          }
+        .tab-content 
+        {
+        display: none; 
+        }
+        .active-content {
+             display: block; 
+             animation: fadeIn 0.4s ease; 
+            }
+
+        .timeline-item { 
+            border-left: 3px solid var(--accent);
+             padding-left: 20px; 
+             margin-bottom: 25px;
+              position: relative; 
+            }
+        .timeline-item .meta {
+             color: var(--accent); 
+             font-weight: 600;
+              margin: 5px 0 10px; 
+              font-size: 0.95rem; 
+            }
+
+        .skills-grid { 
+            display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 20px;
+               list-style: none; 
+            }
+        .skills-grid li {
+             background: var(--bg-primary);
+              padding: 15px; 
+              border-radius: 8px; 
+              border: 1px solid var(--border-color); 
+              display: flex; 
+              align-items: center;
+               gap: 12px; 
+               font-weight: 500; 
+            }
+
+        .certs-list { 
+            display: flex;
+             flex-direction: column;
+              gap: 12px; 
+            }
+        .cert-card {
+             background: var(--bg-primary); 
+             padding: 15px 20px;
+              border-radius: 8px; 
+              border: 1px solid var(--border-color); 
+              font-weight: 500;
+               display: flex; 
+               align-items: center; gap: 15px;
+            }
+        .cert-card i { color: var(--accent); font-size: 1.2rem; }
+
+        /* Project Cards */
+        .project-grid { display: grid;
+             grid-template-columns: 
+             repeat(auto-fit, minmax(300px, 1fr)); 
+             gap: 30px;
+              }
+        .project-card {
+             background: var(--bg-secondary);
+              border-radius: 10px;
+               padding: 30px; border: 1px solid var(--border-color);
+                box-shadow: var(--card-shadow); transition: transform 0.2s;
+                 position: relative; 
+                }
+        .project-card:hover { transform: translateY(-5px); }
+        .project-num { 
+            position: absolute; top: 20px; right: 20px;
+             font-size: 0.8rem; background: var(--bg-primary); 
+             color: var(--accent); padding: 4px 10px; 
+             border-radius: 20px; font-weight: bold;
+             }
+        .project-card h3 {
+             margin: 15px 0 10px;
+              font-size: 1.35rem; 
+            }
+        .project-card p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+        .tech-tags { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .tech-tags span { 
+            background: var(--bg-primary);
+             padding: 4px 12px;
+              font-size: 0.8rem; border-radius: 4px;
+               border: 1px solid var(--border-color); font-weight: 500;
+             }
+
+        /* Contact Form */
+        .contact-sub { text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 40px; }
+        .contact-form {
+             max-width: 600px; margin: 0 auto; background: var(--bg-secondary);
+              padding: 40px; border-radius: 12px; border: 1px solid var(--border-color); 
+              box-shadow: var(--card-shadow); }
+        .form-group {
+             display: flex; flex-direction: column; gap: 8px;
+              margin-bottom: 20px; }
+        .form-group label { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
+        .form-group input, .form-group textarea {
+             padding: 12px; border-radius: 6px;
+              border: 1px solid var(--border-color); 
+              background: var(--bg-primary); color: var(--text-main); 
+              font-size: 1rem;
+             }
+
+        .status-msg { text-align: center; margin-top: 20px; font-weight: 600; }
+        
+        .footer-links { margin-bottom: 15px; }
+        .footer-links a { color: var(--accent); text-decoration: none; font-weight: 500; margin: 0 10px; }
+        .footer-links a:hover { text-decoration: underline; }
+
+        footer {
+             background: var(--bg-secondary); text-align: center; 
+             padding: 40px 20px; border-top: 1px solid var(--border-color);
+              color: var(--text-muted); font-size: 0.9rem;
+             }
+        .footer-email { margin-top: 10px; color: var(--text-main); font-weight: 500; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Gnana<span>.Dev</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Resume</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="themeToggle" class="theme-btn">
+            <i class="fas fa-sun"></i>
+        </button>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="highlight">Thoram Gnana Sre</span></h1>
+                <p>I am a CSE (AIML) student and an aspiring future entrepreneur. Driven by an active objective to always acquire new technical skills, methodologies, and actionable engineering knowledge.</p>
+                <div class="hero-badges">
+                    <span><i class="fab fa-python"></i> Python</span>
+                    <span><i class="fab fa-html5"></i> HTML & CSS</span>
+                    <span><i class="fas fa-brain"></i> AI & ML</span>
+                    <span><i class="fas fa-shield-alt"></i> Cybersecurity</span>
+                </div>
+                <a href="#projects" class="btn">Explore Work</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>Interactive Digital Resume</h2>
+            <div class="resume-container">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(event, 'education')">Education</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'skills')">Skills</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'certifications')">Certifications</button>
+                </div>
+
+                <div id="education" class="tab-content active-content">
+                    <div class="timeline-item">
+                        <h3>B.Tech in Computer Science Engineering (AI & ML)</h3>
+                        <p class="meta">MNR University | 2025 - 2029</p>
+                    </div>
+                </div>
+
+                <div id="skills" class="tab-content">
+                    <h3>Technical Domain Expertise</h3>
+                    <ul class="skills-grid">
+                        <li><i class="fab fa-html5" style="color: #E34F26;"></i> HTML</li>
+                        <li><i class="fab fa-css3-alt" style="color: #1572B6;"></i> CSS</li>
+                        <li><i class="fab fa-python" style="color: #3776AB;"></i> Python</li>
+                        <li><i class="fas fa-shield-alt" style="color: #00A3E0;"></i> Cybersecurity</li>
+                        <li><i class="fas fa-brain" style="color: #FF9900;"></i> Machine Learning</li>
+                    </ul>
+                </div>
+
+                <div id="certifications" class="tab-content">
+                    <h3>Industry Validated Credentials</h3>
+                    <div class="certs-list">
+                        <div class="cert-card"><i class="fas fa-certificate"></i> GUVI HCL Certificate</div>
+                        <div class="cert-card"><i class="fas fa-award"></i> Data Science Certificate by HP</div>
+                        <div class="cert-card"><i class="fas fa-graduation-cap"></i> Certificate by TCS</div>
+                        <div class="cert-card"><i class="fas fa-user-shield"></i> Awareness on Cybersecurity Certificate by HP</div>
+                        <div class="cert-card"><i class="fab fa-aws"></i> AWS Certified Developer Certificate by Infosys Springboard</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <h2>Development Initiatives</h2>
+            <div class="project-grid">
+                <article class="project-card">
+                    <span class="project-num">Project 01</span>
+                    <h3>Incident Response Playbook Automation System</h3>
+                    <p>This project helps cybersecurity teams automate repetitive tasks in incident response, such as detecting threats with YARA rules, coordinating agents, and managing server-side workflows. (Note: Currently under developmental incubation).</p>
+                    <div class="tech-tags"><span>Python</span> <span>YARA</span> <span>Server-side Components</span> <span>Agent Scripts</span> <span>Roff</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Connect with Me</h2>
+            <p class="contact-sub">Fill out the form below to initiate communication or discuss entrepreneurial goals.</p>
+            <form id="portfolioContactForm" class="contact-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required placeholder="yourname@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="message" rows="5" required placeholder="Write your project scope or vision here..."></textarea>
+                </div>
+                <button type="submit" class="btn block-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+            <div id="formStatus" class="status-msg"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/gnana-s-45535136b" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </div>
+        <p>&copy; 2026 Thoram Gnana Sre. All Rights Reserved.</p>
+        <p class="footer-email"><i class="fas fa-envelope"></i> gnana2066@gmail.com</p>
+    </footer>
+
+    <script>
+        // 1. Light and Dark Theme Core Toggler
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // 2. Tab Menu Control Matrix
+        function switchTab(event, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let content of tabContents) {
+                content.classList.remove("active-content");
+            }
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let btn of tabButtons) {
+                btn.classList.remove("active");
+            }
+            document.getElementById(tabId).classList.add("active-content");
+            event.currentTarget.classList.add("active");
+        }
+
+        // 3. Simulated Client Form Validation Action
+        document.getElementById('portfolioContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const statusMsg = document.getElementById('formStatus');
+            const name = document.getElementById('name').value;
+            
+            statusMsg.style.color = "var(--accent)";
+            statusMsg.innerText = ` Success! Message processed for dispatch from ${name}.`;
+            this.reset();
+        });
+    </script>
+</body>
+</html>
